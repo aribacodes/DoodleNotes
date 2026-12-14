@@ -1,27 +1,27 @@
 @font-face {
   font-family: 'Caveat';
-  src: url('./fonts/Caveat-Medium.woff2') format('woff2');
+  src: url('./fonts/Caveat-Medium.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Caveat';
-  src: url('./fonts/Caveat-Bold.woff2') format('woff2');
+  src: url('./fonts/Caveat-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Patrick Hand';
-  src: url('./fonts/PatrickHand-Regular.woff2') format('woff2');
+  src: url('./fonts/PatrickHand-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Indie Flower';
-  src: url('./fonts/IndieFlower-Regular.woff2') format('woff2');
+  src: url('./fonts/IndieFlower-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
 }
