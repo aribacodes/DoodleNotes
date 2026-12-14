@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoodleNotes Journal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sheet-wrapper" class="sheet-wrapper template-journal">
+    <!-- Layered Scrapbook Backing Sheet -->
+    <div class="backing-sheet"></div>
+
+    <!-- Top Fastener (Holographic Tape, Plaid Washi, or Brass Pin) -->
+    <div id="fastener" class="fastener tape-holo"></div>
+
+    <!-- Brass Paperclip -->
+    <div id="paperclip" class="paperclip"></div>
+
+    <!-- Main Paper Surface -->
+    <div id="paper" class="paper texture-lined">
+      <!-- Hover Drag & Stationery Toolbar -->
+      <header class="drag-bar" id="drag-bar">
+        <div class="tool-group">
+          <button id="btn-new-journal" title="New Journal Sheet">📄+</button>
+          <button id="btn-new-tabbed" title="New Tabbed Pad">🗂️</button>
+          <button id="btn-new-kraft" title="New Kraft Scrap">📌</button>
+        </div>
+        <div class="drag-grip" id="drag-grip" title="Drag to move note">⋮⋮</div>
+        <div class="tool-group">
+          <button id="btn-pin" class="mode-pill" title="Switch between Desktop-Only and Hover Over Apps">🖥️ Desktop</button>
+          <button id="btn-add-photo-top" title="Tape a Polaroid Photo">📷+</button>
+          <button id="btn-ephemera" title="Stickers & Ephemera Tray">✂️</button>
+          <button id="btn-customize" title="Paper & Ink Settings">🎨</button>
+          <button id="btn-delete" title="Tear Off Sheet">✕</button>
+        </div>
+      </header>
+
+      <!-- Stickers & Ephemera Stamp Drawer -->
+      <section id="ephemera-tray" class="drawer hidden">
+        <div class="drawer-title">Click to stamp onto page (drag stickers to move):</div>
+        <div class="sticker-palette">
+          <button class="stamp-btn" data-stamp="🌼">🌼</button>
+          <button class="stamp-btn" data-stamp="🌿">🌿</button>
+          <button class="stamp-btn" data-stamp="🌙">🌙</button>
+          <button class="stamp-btn" data-stamp="☕">☕</button>
+          <button class="stamp-btn" data-stamp="✨">✨</button>
+          <button class="stamp-btn" data-stamp="📮">📮</button>
+          <button class="stamp-btn" data-stamp="🎀">🎀</button>
+          <button id="btn-clear-stamps" class="mini-btn">Clear</button>
+        </div>
+      </section>
+
+      <!-- Paper & Typography Customizer Drawer -->
+      <section id="customizer" class="drawer hidden">
+        <div class="row">
+          <span>Paper:</span>
+          <div class="swatches" id="color-swatches">
+            <button data-color="#f9ece4" style="background:#f9ece4" title="Blush Parchment"></button>
+            <button data-color="#fdf6e3" style="background:#fdf6e3" title="Cream"></button>
+            <button data-color="#e3ece4" style="background:#e3ece4" title="Sage Grid"></button>
+            <button data-color="#ede7f6" style="background:#ede7f6" title="Lavender"></button>
+            <button data-color="#d8be9e" style="background:#d8be9e" title="Kraft Scrap"></button>
+          </div>
+          <select id="select-texture">
+            <option value="lined">Lined</option>
+            <option value="grid">Grid</option>
+            <option value="kraft">Kraft</option>
+            <option value="plain">Plain</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <span>Fastener:</span>
+          <select id="select-tape">
+            <option value="holo">Holo Tape</option>
+            <option value="plaid">Plaid Washi</option>
+            <option value="pin">Brass Pushpin</option>
+            <option value="none">None</option>
+          </select>
+          <select id="select-font">
+            <option value="'Caveat', cursive">Caveat</option>
+            <option value="'Patrick Hand', cursive">Patrick Hand</option>
+            <option value="'Indie Flower', cursive">Indie Flower</option>
+          </select>
+          <input type="color" id="input-font-color" value="#3a3028" />
+        </div>
+
+        <div class="row">
+          <button id="btn-bold" class="mini-btn"><b>B</b></button>
+          <button id="btn-italic" class="mini-btn"><i>I</i></button>
+          <button id="btn-align" class="mini-btn">≡</button>
+          <input type="range" id="input-size" min="16" max="28" value="21" />
+          <input type="range" id="input-opacity" min="0.7" max="1" step="0.03" value="0.99" title="Opacity" />
+        </div>
+
+        <div class="row">
+          <label><input type="checkbox" id="chk-float-all" /> Hover all notes over other apps</label>
+        </div>
+
+        <div class="row">
+          <label><input type="checkbox" id="chk-startup" /> Launch on Windows startup</label>
+        </div>
+      </section>
+
+      <!-- Free-Floating Draggable Polaroids Layer -->
+      <div id="polaroid-layer" class="polaroid-layer"></div>
+
+      <!-- Free-Floating Draggable Stickers Layer -->
+      <div id="sticker-layer" class="sticker-layer"></div>
+
+      <!-- Journal Content Body -->
+      <main class="note-body">
+        <div class="title-row">
+          <input type="text" id="note-title" placeholder="note title..." />
+          <span id="progress-badge" class="progress-badge">0/0</span>
+        </div>
+
+        <!-- Checklist Section (Journal & Tabbed Tasks) -->
+        <div id="checklist-section">
+          <ul id="task-list" class="task-list"></ul>
+          <div class="add-task-row">
+            <input type="text" id="new-task-input" placeholder="+ add a little task..." />
+            <button id="btn-priority-toggle" title="Urgent (!)">!</button>
+          </div>
+        </div>
+
+        <!-- Mood Tracker Bar (Journal Template) -->
+        <div id="mood-section" class="mood-row">
+          <span>mood:</span>
+          <div class="mood-pills" id="mood-pills">
+            <button data-mood="cloud" title="Cloudy / Cozy">☁</button>
+            <button data-mood="sun" title="Sunny / Bright">☀</button>
+            <button data-mood="sparkle" title="Inspired / Magical">✨</button>
+          </div>
+        </div>
+
+        <!-- Gratitude + Tape Photo Button Row (Journal Template) -->
+        <div id="scrapbook-row" class="scrapbook-row">
+          <button id="btn-add-photo" class="polaroid-add-slot" title="Tape one or more photos onto page">
+            <span style="font-size:15px">📷+</span>
+            <small>tape photo</small>
+          </button>
+
+          <div class="gratitude-box">
+            <label>Gratitude snippet</label>
+            <textarea id="gratitude-input" placeholder="grateful for..."></textarea>
+          </div>
+        </div>
+
+        <!-- Freehand Notes Area (Tabbed Ideas & Kraft Scrap) -->
+        <textarea id="free-text" class="free-text hidden" placeholder="write your thoughts..."></textarea>
+
+        <!-- Interactive Drawing Pad (Tabbed Quick Doodles) -->
+        <div id="doodle-pad" class="doodle-pad hidden">
+          <div class="doodle-tools">
+            <div class="ink-swatches" id="ink-swatches">
+              <button data-ink="#3a3028" style="background:#3a3028" class="active" title="Charcoal Ink"></button>
+              <button data-ink="#c96b7e" style="background:#c96b7e" title="Blush Rose"></button>
+              <button data-ink="#5a8566" style="background:#5a8566" title="Sage Leaf"></button>
+              <button data-ink="#5b7fa6" style="background:#5b7fa6" title="Sky Ink"></button>
+              <button data-ink="#c9963e" style="background:#c9963e" title="Warm Gold"></button>
+            </div>
+            <input type="range" id="doodle-size" min="1" max="10" value="3" title="Brush Size" />
+            <button id="btn-doodle-eraser" class="mini-btn" title="Eraser">🧼</button>
+            <button id="btn-doodle-clear" class="mini-btn" title="Clear Drawing">Clear</button>
+          </div>
+          <canvas id="doodle-canvas" class="doodle-canvas"></canvas>
+        </div>
+      </main>
+
+      <!-- Decorative Botanical Line Art -->
+      <div class="botanical-doodle">🌿</div>
+    </div>
+
+    <!-- Bottom Index Tabs (Tabbed Template Only) -->
+    <nav id="bottom-tabs" class="bottom-tabs hidden">
+      <button data-tab="tasks" class="active">tasks</button>
+      <button data-tab="ideas">ideas</button>
+      <button data-tab="doodles">quick doodles</button>
+    </nav>
+
+    <!-- Full-Edge & Corner Resize Handles -->
+    <div id="resize-bottom" class="resize-bottom" title="Drag bottom edge to resize height"></div>
+    <div id="resize-right" class="resize-right" title="Drag right edge to resize width"></div>
+    <div id="resize-grip" class="resize-grip" title="Drag corner to resize">◢</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
